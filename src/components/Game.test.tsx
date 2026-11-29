@@ -61,6 +61,32 @@ describe('Game', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Próximo jogador: O')
   })
 
+  it('T05 — identifica o vencedor ao formar uma sequência', async () => {
+    const user = userEvent.setup()
+    render(<Game />)
+
+    for (const position of [1, 4, 2, 5, 3]) {
+      await user.click(getSquare(position))
+    }
+
+    expect(screen.getByRole('status')).toHaveTextContent('Vencedor: X')
+  })
+
+  it('T06 — não permite novas jogadas após a vitória', async () => {
+    const user = userEvent.setup()
+    render(<Game />)
+
+    for (const position of [1, 4, 2, 5, 3]) {
+      await user.click(getSquare(position))
+    }
+
+    await user.click(getSquare(9))
+
+    expect(getSquare(9)).toHaveAccessibleName('Posição 9: vazia')
+    expect(getSquare(9)).toBeDisabled()
+    expect(screen.getByRole('status')).toHaveTextContent('Vencedor: X')
+  })
+
   it('T07 — reinicia o tabuleiro e volta para o jogador X', async () => {
     const user = userEvent.setup()
     render(<Game />)
@@ -73,5 +99,19 @@ describe('Game', () => {
       screen.getAllByRole('button', { name: /: vazia$/ }),
     ).toHaveLength(9)
     expect(screen.getByRole('status')).toHaveTextContent('Próximo jogador: X')
+  })
+
+  it('T08 — identifica empate quando o tabuleiro fica cheio sem vencedor', async () => {
+    const user = userEvent.setup()
+    render(<Game />)
+
+    for (const position of [1, 2, 3, 5, 4, 6, 8, 7, 9]) {
+      await user.click(getSquare(position))
+    }
+
+    expect(screen.getByRole('status')).toHaveTextContent('Empate!')
+    expect(
+      screen.queryAllByRole('button', { name: /: vazia$/ }),
+    ).toHaveLength(0)
   })
 })

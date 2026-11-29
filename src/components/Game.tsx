@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Board from './Board'
-import { createEmptyBoard } from '../game/logic'
+import { calculateWinner, createEmptyBoard, isDraw } from '../game/logic'
 import type { BoardState } from '../game/logic'
 
 function Game() {
@@ -11,9 +11,17 @@ function Game() {
 
   const xIsNext = currentMove % 2 === 0
   const currentSquares = history[currentMove]
+  const winner = calculateWinner(currentSquares)
+  const draw = winner === null && isDraw(currentSquares)
+  const gameOver = winner !== null || draw
+  const status = winner
+    ? `Vencedor: ${winner}`
+    : draw
+      ? 'Empate!'
+      : `Próximo jogador: ${xIsNext ? 'X' : 'O'}`
 
   function handlePlay(index: number) {
-    if (currentSquares[index] !== null) {
+    if (gameOver || currentSquares[index] !== null) {
       return
     }
 
@@ -34,10 +42,14 @@ function Game() {
       <h1>Jogo da Velha</h1>
 
       <p className="status" role="status" aria-live="polite">
-        Próximo jogador: {xIsNext ? 'X' : 'O'}
+        {status}
       </p>
 
-      <Board squares={currentSquares} onSquareClick={handlePlay} />
+      <Board
+        squares={currentSquares}
+        onSquareClick={handlePlay}
+        disabled={gameOver}
+      />
 
       <button type="button" className="restart" onClick={handleRestart}>
         Reiniciar jogo
