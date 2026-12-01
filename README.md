@@ -11,6 +11,7 @@ Um simples jogo de tic-tac-toe feito com react
 
 ### Requirimentos
 
+
 - npm (latest)
 
 ### Como instalar
@@ -39,6 +40,8 @@ npm run dev
 | Manoel Henrique | Desenvolverdor | 
 | Manoel Henrique | Testador       |
 | Manoel Henrique | Documentador   |
+| Ana Gabriela    | Testador       |
+| Ana Gabriela    | Documentador   |
 +-----------------+----------------+
 ```
 
@@ -55,10 +58,32 @@ npm run dev
 
 Testes automatizado utilizando a bliblioteca de testes npm
 
+-------------------------
+## documentação dos testes
+
 ```bash
 npm test
 ```
+---------------
+
+## Documentação do teste
+
+**T01:** Correu tudo certo abriu, sem nenhum problema.
+**T02:** Deu para fazer a jogada, tranquilamente.
+**T03:** o jogo já altera a jogada do jogador da vez, sem conflito.
+**T04:** não dar para sibrepor uma jogada já feita, isso é bom.
+**T05:** o jogo após o vencimento de um deles, ele sinaliza quem venceu.
+**T06:** não dar mas para jogar após um vencimento.
+**T07:** reiniciou com o botão perfeitamente.
+**T08:** o jogo sinalizou o empate e alem disso não dar para jogar depois.
+**T09:** atualizei uma vez e deu problmea, mas depois foi só abrir um novo e não deu esse problema.
+
 
 ## Capturas de tela:
 
-todo: add cap de tela
+
+<img width="1920" height="937" alt="empate" src="https://github.com/Maximos-Deximos/Tic-Tac_toe/blob/main/testes/empate.png" />
+
+<img width="1920" height="937" alt="vencedor" src="https://github.com/Maximos-Deximos/Tic-Tac_toe/blob/main/testes/vencedor.png" />
+
+<img width="1920" height="937" alt="teste" src="https://github.com/Maximos-Deximos/Tic-Tac_toe/blob/main/testes/teste.png" />
